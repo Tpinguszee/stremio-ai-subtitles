@@ -34,3 +34,12 @@ services:
         value: "2"
       - key: RATE_LIMIT_PER_DAY
         value: "40"
+      # Tuned for reliability on the free tier (2026-12-17): translate only
+      # one English source instead of two, use Flash-Lite (much larger free
+      # quota) as the main model, with other free models as fallbacks.
+      - key: MAX_SOURCES
+        value: "1"
+      - key: GEMINI_MODEL
+        value: "gemini-flash-lite-latest"
+      - key: GEMINI_FALLBACK
+        value: "gemini-3.1-flash-lite,gemini-3.6-flash,gemini-flash-latest"
